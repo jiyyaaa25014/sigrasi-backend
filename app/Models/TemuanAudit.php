@@ -32,4 +32,9 @@ class TemuanAudit extends Model
     {
         return $this->belongsTo(User::class, 'pic_user_id');
     }
+
+    public function latestVerifikasiDokumen()
+    {
+        return $this->hasOne(VerifikasiDokumen::class, 'temuan_audit_id')->latestOfMany('tanggal_unggah');
+    }
 }

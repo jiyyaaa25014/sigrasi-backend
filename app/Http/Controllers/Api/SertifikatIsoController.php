@@ -14,13 +14,8 @@ class SertifikatIsoController extends Controller
 {
     public function index(Request $request)
     {
+        $this->authorizeViewer($request);
         $query = SertifikatIso::with(['standarIso', 'unitKerja'])->orderBy('tanggal_kedaluwarsa');
-        if (strtolower($request->user()->role) === 'auditee') {
-            $query->where(function ($query) use ($request) {
-                $query->where('unit_kerja_id', $request->user()->unit_kerja_id)
-                    ->orWhereNull('unit_kerja_id');
-            });
-        }
 
         $certificates = $query->get()->map(function ($certificate) {
             $hasFile = $certificate->file_path && Storage::disk('public')->exists($certificate->file_path);
@@ -44,10 +39,8 @@ class SertifikatIsoController extends Controller
 
     public function store(Request $request)
     {
+        $this->authorizeSpi($request);
         $user = $request->user();
-        $isIso = strtolower($user->role) === 'auditee';
-        abort_unless($isIso || in_array(strtolower($user->role), ['spi', 'admin'], true), 403, 'Akses sertifikat tidak diizinkan.');
-        abort_if($isIso && ! $user->unit_kerja_id, 422, 'Akun Tim ISO belum terhubung ke unit kerja.');
         $validated = $request->validate([
             'standard' => 'required|string', 'title' => 'required|string|max:255',
             'number' => 'required|string|max:255|unique:sertifikat_iso,nomor_sertifikat',
@@ -56,7 +49,7 @@ class SertifikatIsoController extends Controller
         ]);
         $standardId = StandarIso::where('kode_standar', $validated['standard'])->value('id');
         abort_unless($standardId, 422, 'Standar ISO tidak ditemukan.');
-        $unitId = $isIso ? $user->unit_kerja_id : null;
+        $unitId = null;
         $unitCode = UnitKerja::whereKey($unitId)->value('kode_unit') ?: 'shared';
         $path = $request->file('file')?->store('certificates/'.$unitCode, 'public');
         $certificate = SertifikatIso::create([
@@ -72,15 +65,9 @@ class SertifikatIsoController extends Controller
 
     public function update(Request $request, int $id)
     {
+        $this->authorizeSpi($request);
         $user = $request->user();
-        $isIso = strtolower($user->role) === 'auditee';
-        abort_unless($isIso || in_array(strtolower($user->role), ['spi', 'admin'], true), 403, 'Akses sertifikat tidak diizinkan.');
-        abort_if($isIso && ! $user->unit_kerja_id, 422, 'Akun Tim ISO belum terhubung ke unit kerja.');
-        $query = SertifikatIso::query();
-        if ($isIso) {
-            $query->where('unit_kerja_id', $user->unit_kerja_id);
-        }
-        $certificate = $query->findOrFail($id);
+        $certificate = SertifikatIso::findOrFail($id);
         $validated = $request->validate([
             'standard' => 'sometimes|required|string|exists:standar_iso,kode_standar', 'title' => 'sometimes|required|string|max:255',
             'number' => 'sometimes|required|string|max:255|unique:sertifikat_iso,nomor_sertifikat,'.$id,
@@ -88,7 +75,7 @@ class SertifikatIsoController extends Controller
             'expiryDate' => 'sometimes|required|date', 'file' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:20480',
         ]);
         $expiry = $validated['expiryDate'] ?? $certificate->tanggal_kedaluwarsa;
-        $unitId = $isIso ? $user->unit_kerja_id : $certificate->unit_kerja_id;
+        $unitId = $certificate->unit_kerja_id;
         $unitCode = UnitKerja::whereKey($unitId)->value('kode_unit') ?: 'shared';
         $newPath = $request->file('file')?->store('certificates/'.$unitCode, 'public');
         $path = $newPath ?: $certificate->file_path;
@@ -115,5 +102,15 @@ class SertifikatIsoController extends Controller
         $days = Carbon::today()->diffInDays(Carbon::parse($date), false);
 
         return $days < 0 ? 'Kedaluwarsa' : ($days <= 90 ? 'Akan Kedaluwarsa' : 'Aktif');
+    }
+
+    private function authorizeSpi(Request $request): void
+    {
+        abort_unless(in_array(strtolower($request->user()->role), ['spi', 'admin'], true), 403, 'Hanya Tim SPI yang dapat mengelola sertifikat.');
+    }
+
+    private function authorizeViewer(Request $request): void
+    {
+        abort_unless(in_array(strtolower($request->user()->role), ['spi', 'admin', 'auditee', 'iso'], true), 403, 'Akun tidak memiliki akses ke sertifikat ISO.');
     }
 }

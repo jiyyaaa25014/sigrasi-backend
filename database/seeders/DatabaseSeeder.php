@@ -94,7 +94,9 @@ class DatabaseSeeder extends Seeder
             }
 
             $standardCodeAliases = [
+                'ISO 9001:2026' => 'ISO9001',
                 'ISO 9001:2015' => 'ISO9001',
+                'ISO 14001:2026' => 'ISO14001',
                 'ISO 14001:2015' => 'ISO14001',
                 'ISO 45001:2018' => 'ISO45001',
                 'ISO 37001' => 'ISO37001',

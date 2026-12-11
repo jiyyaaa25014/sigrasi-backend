@@ -29,4 +29,14 @@ class ArsipDokumenAudit extends Model
     {
         return $this->belongsTo(User::class, 'pic_user_id');
     }
+
+    public function relatedUnits()
+    {
+        return $this->belongsToMany(UnitKerja::class, 'arsip_dokumen_unit_kerja', 'arsip_dokumen_audit_id', 'unit_kerja_id');
+    }
+
+    public function uploader()
+    {
+        return $this->belongsTo(User::class, 'uploaded_by_id');
+    }
 }

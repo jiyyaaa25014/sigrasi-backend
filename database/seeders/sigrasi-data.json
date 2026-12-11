@@ -1,695 +1,695 @@
 {
-  "standards": [
-    {
-      "id": 6,
-      "code": "ISO 37001",
-      "name": "Sistem Manajemen Anti Penyuapan"
-    },
-    {
-      "id": 5,
-      "code": "ISO 9001:2015",
-      "name": "Sistem Manajemen Mutu"
-    },
-    {
-      "id": 2,
-      "code": "ISO14001",
-      "name": "ISO 14001:2015"
-    },
-    {
-      "id": 4,
-      "code": "ISO37001",
-      "name": "ISO 37001:2025"
-    },
-    {
-      "id": 3,
-      "code": "ISO45001",
-      "name": "ISO 45001:2018"
-    },
-    {
-      "id": 1,
-      "code": "ISO9001",
-      "name": "ISO 9001:2015"
-    }
-  ],
-  "departments": [
-    {
-      "id": 2,
-      "code": "FKAP",
-      "name": "FKAP"
-    },
-    {
-      "id": 3,
-      "code": "KEU",
-      "name": "Keuangan"
-    },
-    {
-      "id": 4,
-      "code": "PL",
-      "name": "Pengadaan dan Logistik"
-    },
-    {
-      "id": 6,
-      "code": "PT",
-      "name": "Pengendalian Teknik"
-    },
-    {
-      "id": 7,
-      "code": "PROD",
-      "name": "Produksi"
-    },
-    {
-      "id": 1,
-      "code": "SPI",
-      "name": "Satuan Pengawasan Intern"
-    },
-    {
-      "id": 8,
-      "code": "SEK",
-      "name": "Sekretariat Umum"
-    },
-    {
-      "id": 5,
-      "code": "SDM",
-      "name": "Sumber Daya Manusia"
-    }
-  ],
-  "findings": [
-    {
-      "id": 1,
-      "number": "FND-2026-001",
-      "title": "Contoh temuan terkait penataan peralatan.",
-      "clause": null,
-      "auditDate": "2026-10-01",
-      "description": "Contoh temuan terkait penataan peralatan.",
-      "pic": "PIC Produksi",
-      "dueDate": "2026-10-30",
-      "status": "Open",
-      "standardId": 3,
-      "standard": "ISO45001",
-      "standardName": "ISO 45001:2018",
-      "departmentId": 7,
-      "department": "Produksi",
-      "createdAt": "2026-10-20 09:49:32"
-    },
-    {
-      "id": 2,
-      "number": "FND-2026-002",
-      "title": "Contoh temuan dokumen prosedur belum diperbarui.",
-      "clause": null,
-      "auditDate": "2026-10-03",
-      "description": "Contoh temuan dokumen prosedur belum diperbarui.",
-      "pic": "PIC Sekretariat",
-      "dueDate": "2026-11-05",
-      "status": "Open",
-      "standardId": 1,
-      "standard": "ISO9001",
-      "standardName": "ISO 9001:2015",
-      "departmentId": 8,
-      "department": "Sekretariat Umum",
-      "createdAt": "2026-10-20 09:49:32"
-    },
-    {
-      "id": 3,
-      "number": "FND-2026-003",
-      "title": "Contoh temuan dokumentasi pemilahan sampah.",
-      "clause": null,
-      "auditDate": "2026-10-05",
-      "description": "Contoh temuan dokumentasi pemilahan sampah.",
-      "pic": "PIC Produksi",
-      "dueDate": "2026-10-15",
-      "status": "Closed",
-      "standardId": 2,
-      "standard": "ISO14001",
-      "standardName": "ISO 14001:2015",
-      "departmentId": 7,
-      "department": "Produksi",
-      "createdAt": "2026-10-20 09:49:32"
-    },
-    {
-      "id": 4,
-      "number": "FND-2026-006",
-      "title": "jdksajkds",
-      "clause": "4.1",
-      "auditDate": "2026-10-28",
-      "description": "jdksajkds",
-      "pic": "dhjkad",
-      "dueDate": "2026-10-29",
-      "status": "Open",
-      "standardId": 2,
-      "standard": "ISO14001",
-      "standardName": "ISO 14001:2015",
-      "departmentId": 8,
-      "department": "Sekretariat Umum",
-      "createdAt": "2026-10-28 14:32:02"
-    },
-    {
-      "id": 5,
-      "number": "ISO-20261028-ALIZM",
-      "title": "auditt keuangan",
-      "clause": null,
-      "auditDate": "2026-10-28",
-      "description": "selesai dan butuh perbaikan",
-      "pic": "latifah",
-      "dueDate": null,
-      "status": "Open",
-      "standardId": 5,
-      "standard": "ISO 9001:2015",
-      "standardName": "Sistem Manajemen Mutu",
-      "departmentId": 3,
-      "department": "Keuangan",
-      "createdAt": "2026-10-28 17:01:07"
-    },
-    {
-      "id": 6,
-      "number": "SPI-20261029-RUPHL",
-      "title": "auidt keuangn",
-      "clause": null,
-      "auditDate": "2026-10-29",
-      "description": "addad",
-      "pic": "jiaa",
-      "dueDate": "2026-10-30",
-      "status": "Open",
-      "standardId": 5,
-      "standard": "ISO 9001:2015",
-      "standardName": "Sistem Manajemen Mutu",
-      "departmentId": 1,
-      "department": "Satuan Pengawasan Intern",
-      "createdAt": "2026-10-29 13:05:10"
-    }
-  ],
-  "certificates": [
-    {
-      "id": 1,
-      "title": "Contoh Sertifikat ISO 9001",
-      "number": "DUMMY-ISO-9001",
-      "issuer": "Lembaga Sertifikasi Dummy",
-      "issueDate": "2026-01-01",
-      "expiryDate": "2027-01-01",
-      "description": "Data simulasi, bukan sertifikat resmi",
-      "standard": "ISO9001",
-      "fileName": null
-    },
-    {
-      "id": 2,
-      "title": "Sertifikat ISO Contoh 01",
-      "number": "DEMO-ISO-0001",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-01.pdf"
-    },
-    {
-      "id": 3,
-      "title": "Sertifikat ISO Contoh 02",
-      "number": "DEMO-ISO-0002",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-02.pdf"
-    },
-    {
-      "id": 4,
-      "title": "Sertifikat ISO Contoh 03",
-      "number": "DEMO-ISO-0003",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-03.pdf"
-    },
-    {
-      "id": 5,
-      "title": "Sertifikat ISO Contoh 04",
-      "number": "DEMO-ISO-0004",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-04.pdf"
-    },
-    {
-      "id": 6,
-      "title": "Sertifikat ISO Contoh 05",
-      "number": "DEMO-ISO-0005",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-05.pdf"
-    },
-    {
-      "id": 7,
-      "title": "Sertifikat ISO Contoh 06",
-      "number": "DEMO-ISO-0006",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-06.pdf"
-    },
-    {
-      "id": 8,
-      "title": "Sertifikat ISO Contoh 07",
-      "number": "DEMO-ISO-0007",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-07.pdf"
-    },
-    {
-      "id": 9,
-      "title": "Sertifikat ISO Contoh 08",
-      "number": "DEMO-ISO-0008",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-08.pdf"
-    },
-    {
-      "id": 10,
-      "title": "Sertifikat ISO Contoh 09",
-      "number": "DEMO-ISO-0009",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-09.pdf"
-    },
-    {
-      "id": 11,
-      "title": "Sertifikat ISO Contoh 10",
-      "number": "DEMO-ISO-0010",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-10.pdf"
-    },
-    {
-      "id": 12,
-      "title": "Sertifikat ISO Contoh 11",
-      "number": "DEMO-ISO-0011",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-11.pdf"
-    },
-    {
-      "id": 13,
-      "title": "Sertifikat ISO Contoh 12",
-      "number": "DEMO-ISO-0012",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-12.pdf"
-    },
-    {
-      "id": 14,
-      "title": "Sertifikat ISO Contoh 13",
-      "number": "DEMO-ISO-0013",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-13.pdf"
-    },
-    {
-      "id": 15,
-      "title": "Sertifikat ISO Contoh 14",
-      "number": "DEMO-ISO-0014",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-14.pdf"
-    },
-    {
-      "id": 16,
-      "title": "Sertifikat ISO Contoh 15",
-      "number": "DEMO-ISO-0015",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-15.pdf"
-    },
-    {
-      "id": 17,
-      "title": "Sertifikat ISO Contoh 16",
-      "number": "DEMO-ISO-0016",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-16.pdf"
-    },
-    {
-      "id": 18,
-      "title": "Sertifikat ISO Contoh 17",
-      "number": "DEMO-ISO-0017",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-17.pdf"
-    },
-    {
-      "id": 19,
-      "title": "Sertifikat ISO Contoh 18",
-      "number": "DEMO-ISO-0018",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-18.pdf"
-    },
-    {
-      "id": 20,
-      "title": "Sertifikat ISO Contoh 19",
-      "number": "DEMO-ISO-0019",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-19.pdf"
-    },
-    {
-      "id": 21,
-      "title": "Sertifikat ISO Contoh 20",
-      "number": "DEMO-ISO-0020",
-      "issuer": "Lembaga Sertifikasi Contoh",
-      "issueDate": "2025-10-27",
-      "expiryDate": "2028-10-27",
-      "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
-      "standard": "ISO 9001:2015",
-      "fileName": "demo-sertifikat-20.pdf"
-    }
-  ],
-  "archives": [
-    {
-      "id": 24,
-      "standard": "ISO 37001",
-      "clause": "4.1",
-      "title": "Memahami organisasi dan konteksnya",
-      "clauseTitle": "Memahami organisasi dan konteksnya",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-4-1.pdf"
-    },
-    {
-      "id": 25,
-      "standard": "ISO 37001",
-      "clause": "4.2",
-      "title": "Memahami kebutuhan dan harapan dari pihak berkepentingan",
-      "clauseTitle": "Memahami kebutuhan dan harapan dari pihak berkepentingan",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-4-2.pdf"
-    },
-    {
-      "id": 26,
-      "standard": "ISO 37001",
-      "clause": "4.3",
-      "title": "Menentukan ruang lingkup sistem manajemen antipenyuapan",
-      "clauseTitle": "Menentukan ruang lingkup sistem manajemen antipenyuapan",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-4-3.pdf"
-    },
-    {
-      "id": 27,
-      "standard": "ISO 37001",
-      "clause": "4.4",
-      "title": "Sistem manajemen antipenyuapan",
-      "clauseTitle": "Sistem manajemen antipenyuapan",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-4-4.pdf"
-    },
-    {
-      "id": 28,
-      "standard": "ISO 37001",
-      "clause": "4.5",
-      "title": "Penilaian risiko penyuapan",
-      "clauseTitle": "Penilaian risiko penyuapan",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-4-5.pdf"
-    },
-    {
-      "id": 29,
-      "standard": "ISO 37001",
-      "clause": "5.1",
-      "title": "Kepemimpinan dan komitmen",
-      "clauseTitle": "Kepemimpinan dan komitmen",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-5-1.pdf"
-    },
-    {
-      "id": 30,
-      "standard": "ISO 37001",
-      "clause": "5.1.1",
-      "title": "Dewan Governansi",
-      "clauseTitle": "Dewan Governansi",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-5-1-1.pdf"
-    },
-    {
-      "id": 31,
-      "standard": "ISO 37001",
-      "clause": "5.1.2",
-      "title": "Manajemen Puncak",
-      "clauseTitle": "Manajemen Puncak",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-5-1-2.pdf"
-    },
-    {
-      "id": 32,
-      "standard": "ISO 37001",
-      "clause": "5.1.3",
-      "title": "Budaya Antipenyuapan",
-      "clauseTitle": "Budaya Antipenyuapan",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-5-1-3.pdf"
-    },
-    {
-      "id": 33,
-      "standard": "ISO 37001",
-      "clause": "5.2",
-      "title": "Kebijakan antipenyuapan",
-      "clauseTitle": "Kebijakan antipenyuapan",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-5-2.pdf"
-    },
-    {
-      "id": 34,
-      "standard": "ISO 37001",
-      "clause": "5.3",
-      "title": "Peran, tanggung jawab, dan wewenang",
-      "clauseTitle": "Peran, tanggung jawab, dan wewenang",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-5-3.pdf"
-    },
-    {
-      "id": 35,
-      "standard": "ISO 37001",
-      "clause": "5.3.1",
-      "title": "Tanggung Jawab dan Wewenang",
-      "clauseTitle": "Tanggung Jawab dan Wewenang",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-5-3-1.pdf"
-    },
-    {
-      "id": 36,
-      "standard": "ISO 37001",
-      "clause": "5.3.2",
-      "title": "Fungsi Antipenyuapan",
-      "clauseTitle": "Fungsi Antipenyuapan",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-5-3-2.pdf"
-    },
-    {
-      "id": 37,
-      "standard": "ISO 37001",
-      "clause": "5.3.3",
-      "title": "Pendelegasian Wewenang",
-      "clauseTitle": "Pendelegasian Wewenang",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-5-3-3.pdf"
-    },
-    {
-      "id": 38,
-      "standard": "ISO 37001",
-      "clause": "6.1",
-      "title": "Tindakan yang ditujukan pada risiko dan peluang",
-      "clauseTitle": "Tindakan yang ditujukan pada risiko dan peluang",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-6-1.pdf"
-    },
-    {
-      "id": 39,
-      "standard": "ISO 37001",
-      "clause": "6.2",
-      "title": "Sasaran antipenyuapan dan perencanaan untuk mencapainya",
-      "clauseTitle": "Sasaran antipenyuapan dan perencanaan untuk mencapainya",
-      "availability": "Ada",
-      "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
-      "department": "Produksi",
-      "pic": "Tim ISO",
-      "fileName": "demo-klausul-6-2.pdf"
-    },
-    {
-      "id": 1,
-      "standard": "ISO37001",
-      "clause": "4.1",
-      "title": "Konteks Organisasi.pdf",
-      "clauseTitle": "Memahami organisasi dan konteksnya",
-      "availability": "Ada",
-      "note": "Contoh data arsip klausul 4.1",
-      "department": "Sekretariat Umum",
-      "pic": "PIC Sekretariat",
-      "fileName": null
-    },
-    {
-      "id": 2,
-      "standard": "ISO37001",
-      "clause": "4.2",
-      "title": "Daftar Pihak Berkepentingan.xlsx",
-      "clauseTitle": "Memahami kebutuhan dan harapan pihak berkepentingan",
-      "availability": "Dalam Proses",
-      "note": "Contoh data arsip klausul 4.2",
-      "department": "Sumber Daya Manusia",
-      "pic": "PIC SDM",
-      "fileName": null
-    },
-    {
-      "id": 3,
-      "standard": "ISO37001",
-      "clause": "4.3",
-      "title": "Menentukan ruang lingkup sistem manajemen antipenyuapan",
-      "clauseTitle": "Menentukan ruang lingkup sistem manajemen antipenyuapan",
-      "availability": "Belum Ada",
-      "note": "Contoh klausul yang belum memiliki dokumen",
-      "department": "Satuan Pengawasan Intern",
-      "pic": "PIC SPI",
-      "fileName": null
-    }
-  ],
-  "followups": [
-    {
-      "id": 2,
-      "findingNumber": "FND-2026-002",
-      "document": "laporan audit",
-      "revision": 1,
-      "uploadedAt": "2026-10-27 15:13:29",
-      "status": "Diterima",
-      "note": null,
-      "uploader": "tiara"
-    },
-    {
-      "id": 3,
-      "findingNumber": "FND-2026-002",
-      "document": "demo-klausul-4-4.pdf",
-      "revision": 2,
-      "uploadedAt": "2026-10-27 16:41:13",
-      "status": "Diterima",
-      "note": null,
-      "uploader": "tiara"
-    },
-    {
-      "id": 4,
-      "findingNumber": "FND-2026-002",
-      "document": "demo-klausul-4-4.pdf",
-      "revision": 3,
-      "uploadedAt": "2026-10-27 16:42:03",
-      "status": "Ditolak",
-      "note": "kurang bagian 1.1 dibenarkan kembali",
-      "uploader": "tiara"
-    },
-    {
-      "id": 5,
-      "findingNumber": "FND-2026-002",
-      "document": "demo-sertifikat-06.pdf",
-      "revision": 4,
-      "uploadedAt": "2026-10-28 14:28:42",
-      "status": "Diterima",
-      "note": null,
-      "uploader": "tiara"
-    },
-    {
-      "id": 6,
-      "findingNumber": "ISO-20261028-ALIZM",
-      "document": "Hasil Audit internal SPI ISO.pdf",
-      "revision": 1,
-      "uploadedAt": "2026-10-28 17:01:07",
-      "status": "Menunggu Verifikasi",
-      "note": null,
-      "uploader": "fauzia"
-    }
-  ]
+    "standards": [
+        {
+            "id": 6,
+            "code": "ISO 37001",
+            "name": "Sistem Manajemen Anti Penyuapan"
+        },
+        {
+            "id": 5,
+            "code": "ISO 9001:2026",
+            "name": "Sistem Manajemen Mutu"
+        },
+        {
+            "id": 2,
+            "code": "ISO14001",
+            "name": "ISO 14001:2026"
+        },
+        {
+            "id": 4,
+            "code": "ISO37001",
+            "name": "ISO 37001:2025"
+        },
+        {
+            "id": 3,
+            "code": "ISO45001",
+            "name": "ISO 45001:2018"
+        },
+        {
+            "id": 1,
+            "code": "ISO9001",
+            "name": "ISO 9001:2026"
+        }
+    ],
+    "departments": [
+        {
+            "id": 2,
+            "code": "FKAP",
+            "name": "FKAP"
+        },
+        {
+            "id": 3,
+            "code": "KEU",
+            "name": "Keuangan"
+        },
+        {
+            "id": 4,
+            "code": "PL",
+            "name": "Pengadaan dan Logistik"
+        },
+        {
+            "id": 6,
+            "code": "PT",
+            "name": "Pengendalian Teknik"
+        },
+        {
+            "id": 7,
+            "code": "PROD",
+            "name": "Produksi"
+        },
+        {
+            "id": 1,
+            "code": "SPI",
+            "name": "Satuan Pengawasan Intern"
+        },
+        {
+            "id": 8,
+            "code": "SEK",
+            "name": "Sekretariat Umum"
+        },
+        {
+            "id": 5,
+            "code": "SDM",
+            "name": "Sumber Daya Manusia"
+        }
+    ],
+    "findings": [
+        {
+            "id": 1,
+            "number": "FND-2026-001",
+            "title": "Contoh temuan terkait penataan peralatan.",
+            "clause": null,
+            "auditDate": "2026-10-01",
+            "description": "Contoh temuan terkait penataan peralatan.",
+            "pic": "PIC Produksi",
+            "dueDate": "2026-10-30",
+            "status": "Open",
+            "standardId": 3,
+            "standard": "ISO45001",
+            "standardName": "ISO 45001:2018",
+            "departmentId": 7,
+            "department": "Produksi",
+            "createdAt": "2026-10-20 09:49:32"
+        },
+        {
+            "id": 2,
+            "number": "FND-2026-002",
+            "title": "Contoh temuan dokumen prosedur belum diperbarui.",
+            "clause": null,
+            "auditDate": "2026-10-03",
+            "description": "Contoh temuan dokumen prosedur belum diperbarui.",
+            "pic": "PIC Sekretariat",
+            "dueDate": "2026-11-05",
+            "status": "Open",
+            "standardId": 1,
+            "standard": "ISO9001",
+            "standardName": "ISO 9001:2026",
+            "departmentId": 8,
+            "department": "Sekretariat Umum",
+            "createdAt": "2026-10-20 09:49:32"
+        },
+        {
+            "id": 3,
+            "number": "FND-2026-003",
+            "title": "Contoh temuan dokumentasi pemilahan sampah.",
+            "clause": null,
+            "auditDate": "2026-10-05",
+            "description": "Contoh temuan dokumentasi pemilahan sampah.",
+            "pic": "PIC Produksi",
+            "dueDate": "2026-10-15",
+            "status": "Closed",
+            "standardId": 2,
+            "standard": "ISO14001",
+            "standardName": "ISO 14001:2026",
+            "departmentId": 7,
+            "department": "Produksi",
+            "createdAt": "2026-10-20 09:49:32"
+        },
+        {
+            "id": 4,
+            "number": "FND-2026-006",
+            "title": "jdksajkds",
+            "clause": "4.1",
+            "auditDate": "2026-10-28",
+            "description": "jdksajkds",
+            "pic": "dhjkad",
+            "dueDate": "2026-10-29",
+            "status": "Open",
+            "standardId": 2,
+            "standard": "ISO14001",
+            "standardName": "ISO 14001:2026",
+            "departmentId": 8,
+            "department": "Sekretariat Umum",
+            "createdAt": "2026-10-28 14:32:02"
+        },
+        {
+            "id": 5,
+            "number": "ISO-20261028-ALIZM",
+            "title": "auditt keuangan",
+            "clause": null,
+            "auditDate": "2026-10-28",
+            "description": "selesai dan butuh perbaikan",
+            "pic": "latifah",
+            "dueDate": null,
+            "status": "Open",
+            "standardId": 5,
+            "standard": "ISO 9001:2015",
+            "standardName": "Sistem Manajemen Mutu",
+            "departmentId": 3,
+            "department": "Keuangan",
+            "createdAt": "2026-10-28 17:01:07"
+        },
+        {
+            "id": 6,
+            "number": "SPI-20261029-RUPHL",
+            "title": "auidt keuangn",
+            "clause": null,
+            "auditDate": "2026-10-29",
+            "description": "addad",
+            "pic": "jiaa",
+            "dueDate": "2026-10-30",
+            "status": "Open",
+            "standardId": 5,
+            "standard": "ISO 9001:2015",
+            "standardName": "Sistem Manajemen Mutu",
+            "departmentId": 1,
+            "department": "Satuan Pengawasan Intern",
+            "createdAt": "2026-10-29 13:05:10"
+        }
+    ],
+    "certificates": [
+        {
+            "id": 1,
+            "title": "Contoh Sertifikat ISO 9001",
+            "number": "DUMMY-ISO-9001",
+            "issuer": "Lembaga Sertifikasi Dummy",
+            "issueDate": "2026-01-01",
+            "expiryDate": "2027-01-01",
+            "description": "Data simulasi, bukan sertifikat resmi",
+            "standard": "ISO9001",
+            "fileName": null
+        },
+        {
+            "id": 2,
+            "title": "Sertifikat ISO Contoh 01",
+            "number": "DEMO-ISO-0001",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-01.pdf"
+        },
+        {
+            "id": 3,
+            "title": "Sertifikat ISO Contoh 02",
+            "number": "DEMO-ISO-0002",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-02.pdf"
+        },
+        {
+            "id": 4,
+            "title": "Sertifikat ISO Contoh 03",
+            "number": "DEMO-ISO-0003",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-03.pdf"
+        },
+        {
+            "id": 5,
+            "title": "Sertifikat ISO Contoh 04",
+            "number": "DEMO-ISO-0004",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-04.pdf"
+        },
+        {
+            "id": 6,
+            "title": "Sertifikat ISO Contoh 05",
+            "number": "DEMO-ISO-0005",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-05.pdf"
+        },
+        {
+            "id": 7,
+            "title": "Sertifikat ISO Contoh 06",
+            "number": "DEMO-ISO-0006",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-06.pdf"
+        },
+        {
+            "id": 8,
+            "title": "Sertifikat ISO Contoh 07",
+            "number": "DEMO-ISO-0007",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-07.pdf"
+        },
+        {
+            "id": 9,
+            "title": "Sertifikat ISO Contoh 08",
+            "number": "DEMO-ISO-0008",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-08.pdf"
+        },
+        {
+            "id": 10,
+            "title": "Sertifikat ISO Contoh 09",
+            "number": "DEMO-ISO-0009",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-09.pdf"
+        },
+        {
+            "id": 11,
+            "title": "Sertifikat ISO Contoh 10",
+            "number": "DEMO-ISO-0010",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-10.pdf"
+        },
+        {
+            "id": 12,
+            "title": "Sertifikat ISO Contoh 11",
+            "number": "DEMO-ISO-0011",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-11.pdf"
+        },
+        {
+            "id": 13,
+            "title": "Sertifikat ISO Contoh 12",
+            "number": "DEMO-ISO-0012",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-12.pdf"
+        },
+        {
+            "id": 14,
+            "title": "Sertifikat ISO Contoh 13",
+            "number": "DEMO-ISO-0013",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-13.pdf"
+        },
+        {
+            "id": 15,
+            "title": "Sertifikat ISO Contoh 14",
+            "number": "DEMO-ISO-0014",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-14.pdf"
+        },
+        {
+            "id": 16,
+            "title": "Sertifikat ISO Contoh 15",
+            "number": "DEMO-ISO-0015",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-15.pdf"
+        },
+        {
+            "id": 17,
+            "title": "Sertifikat ISO Contoh 16",
+            "number": "DEMO-ISO-0016",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-16.pdf"
+        },
+        {
+            "id": 18,
+            "title": "Sertifikat ISO Contoh 17",
+            "number": "DEMO-ISO-0017",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-17.pdf"
+        },
+        {
+            "id": 19,
+            "title": "Sertifikat ISO Contoh 18",
+            "number": "DEMO-ISO-0018",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-18.pdf"
+        },
+        {
+            "id": 20,
+            "title": "Sertifikat ISO Contoh 19",
+            "number": "DEMO-ISO-0019",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-19.pdf"
+        },
+        {
+            "id": 21,
+            "title": "Sertifikat ISO Contoh 20",
+            "number": "DEMO-ISO-0020",
+            "issuer": "Lembaga Sertifikasi Contoh",
+            "issueDate": "2025-10-27",
+            "expiryDate": "2028-10-27",
+            "description": "Sertifikat contoh untuk demonstrasi SIGRASI.",
+            "standard": "ISO 9001:2015",
+            "fileName": "demo-sertifikat-20.pdf"
+        }
+    ],
+    "archives": [
+        {
+            "id": 24,
+            "standard": "ISO 37001",
+            "clause": "4.1",
+            "title": "Memahami organisasi dan konteksnya",
+            "clauseTitle": "Memahami organisasi dan konteksnya",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-4-1.pdf"
+        },
+        {
+            "id": 25,
+            "standard": "ISO 37001",
+            "clause": "4.2",
+            "title": "Memahami kebutuhan dan harapan dari pihak berkepentingan",
+            "clauseTitle": "Memahami kebutuhan dan harapan dari pihak berkepentingan",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-4-2.pdf"
+        },
+        {
+            "id": 26,
+            "standard": "ISO 37001",
+            "clause": "4.3",
+            "title": "Menentukan ruang lingkup sistem manajemen antipenyuapan",
+            "clauseTitle": "Menentukan ruang lingkup sistem manajemen antipenyuapan",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-4-3.pdf"
+        },
+        {
+            "id": 27,
+            "standard": "ISO 37001",
+            "clause": "4.4",
+            "title": "Sistem manajemen antipenyuapan",
+            "clauseTitle": "Sistem manajemen antipenyuapan",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-4-4.pdf"
+        },
+        {
+            "id": 28,
+            "standard": "ISO 37001",
+            "clause": "4.5",
+            "title": "Penilaian risiko penyuapan",
+            "clauseTitle": "Penilaian risiko penyuapan",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-4-5.pdf"
+        },
+        {
+            "id": 29,
+            "standard": "ISO 37001",
+            "clause": "5.1",
+            "title": "Kepemimpinan dan komitmen",
+            "clauseTitle": "Kepemimpinan dan komitmen",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-5-1.pdf"
+        },
+        {
+            "id": 30,
+            "standard": "ISO 37001",
+            "clause": "5.1.1",
+            "title": "Dewan Governansi",
+            "clauseTitle": "Dewan Governansi",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-5-1-1.pdf"
+        },
+        {
+            "id": 31,
+            "standard": "ISO 37001",
+            "clause": "5.1.2",
+            "title": "Manajemen Puncak",
+            "clauseTitle": "Manajemen Puncak",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-5-1-2.pdf"
+        },
+        {
+            "id": 32,
+            "standard": "ISO 37001",
+            "clause": "5.1.3",
+            "title": "Budaya Antipenyuapan",
+            "clauseTitle": "Budaya Antipenyuapan",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-5-1-3.pdf"
+        },
+        {
+            "id": 33,
+            "standard": "ISO 37001",
+            "clause": "5.2",
+            "title": "Kebijakan antipenyuapan",
+            "clauseTitle": "Kebijakan antipenyuapan",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-5-2.pdf"
+        },
+        {
+            "id": 34,
+            "standard": "ISO 37001",
+            "clause": "5.3",
+            "title": "Peran, tanggung jawab, dan wewenang",
+            "clauseTitle": "Peran, tanggung jawab, dan wewenang",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-5-3.pdf"
+        },
+        {
+            "id": 35,
+            "standard": "ISO 37001",
+            "clause": "5.3.1",
+            "title": "Tanggung Jawab dan Wewenang",
+            "clauseTitle": "Tanggung Jawab dan Wewenang",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-5-3-1.pdf"
+        },
+        {
+            "id": 36,
+            "standard": "ISO 37001",
+            "clause": "5.3.2",
+            "title": "Fungsi Antipenyuapan",
+            "clauseTitle": "Fungsi Antipenyuapan",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-5-3-2.pdf"
+        },
+        {
+            "id": 37,
+            "standard": "ISO 37001",
+            "clause": "5.3.3",
+            "title": "Pendelegasian Wewenang",
+            "clauseTitle": "Pendelegasian Wewenang",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-5-3-3.pdf"
+        },
+        {
+            "id": 38,
+            "standard": "ISO 37001",
+            "clause": "6.1",
+            "title": "Tindakan yang ditujukan pada risiko dan peluang",
+            "clauseTitle": "Tindakan yang ditujukan pada risiko dan peluang",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-6-1.pdf"
+        },
+        {
+            "id": 39,
+            "standard": "ISO 37001",
+            "clause": "6.2",
+            "title": "Sasaran antipenyuapan dan perencanaan untuk mencapainya",
+            "clauseTitle": "Sasaran antipenyuapan dan perencanaan untuk mencapainya",
+            "availability": "Ada",
+            "note": "Contoh dokumen untuk demonstrasi folder arsip klausul.",
+            "department": "Produksi",
+            "pic": "Tim ISO",
+            "fileName": "demo-klausul-6-2.pdf"
+        },
+        {
+            "id": 1,
+            "standard": "ISO37001",
+            "clause": "4.1",
+            "title": "Konteks Organisasi.pdf",
+            "clauseTitle": "Memahami organisasi dan konteksnya",
+            "availability": "Ada",
+            "note": "Contoh data arsip klausul 4.1",
+            "department": "Sekretariat Umum",
+            "pic": "PIC Sekretariat",
+            "fileName": null
+        },
+        {
+            "id": 2,
+            "standard": "ISO37001",
+            "clause": "4.2",
+            "title": "Daftar Pihak Berkepentingan.xlsx",
+            "clauseTitle": "Memahami kebutuhan dan harapan pihak berkepentingan",
+            "availability": "Dalam Proses",
+            "note": "Contoh data arsip klausul 4.2",
+            "department": "Sumber Daya Manusia",
+            "pic": "PIC SDM",
+            "fileName": null
+        },
+        {
+            "id": 3,
+            "standard": "ISO37001",
+            "clause": "4.3",
+            "title": "Menentukan ruang lingkup sistem manajemen antipenyuapan",
+            "clauseTitle": "Menentukan ruang lingkup sistem manajemen antipenyuapan",
+            "availability": "Belum Ada",
+            "note": "Contoh klausul yang belum memiliki dokumen",
+            "department": "Satuan Pengawasan Intern",
+            "pic": "PIC SPI",
+            "fileName": null
+        }
+    ],
+    "followups": [
+        {
+            "id": 2,
+            "findingNumber": "FND-2026-002",
+            "document": "laporan audit",
+            "revision": 1,
+            "uploadedAt": "2026-10-27 15:13:29",
+            "status": "Diterima",
+            "note": null,
+            "uploader": "tiara"
+        },
+        {
+            "id": 3,
+            "findingNumber": "FND-2026-002",
+            "document": "demo-klausul-4-4.pdf",
+            "revision": 2,
+            "uploadedAt": "2026-10-27 16:41:13",
+            "status": "Diterima",
+            "note": null,
+            "uploader": "tiara"
+        },
+        {
+            "id": 4,
+            "findingNumber": "FND-2026-002",
+            "document": "demo-klausul-4-4.pdf",
+            "revision": 3,
+            "uploadedAt": "2026-10-27 16:42:03",
+            "status": "Ditolak",
+            "note": "kurang bagian 1.1 dibenarkan kembali",
+            "uploader": "tiara"
+        },
+        {
+            "id": 5,
+            "findingNumber": "FND-2026-002",
+            "document": "demo-sertifikat-06.pdf",
+            "revision": 4,
+            "uploadedAt": "2026-10-28 14:28:42",
+            "status": "Diterima",
+            "note": null,
+            "uploader": "tiara"
+        },
+        {
+            "id": 6,
+            "findingNumber": "ISO-20261028-ALIZM",
+            "document": "Hasil Audit internal SPI ISO.pdf",
+            "revision": 1,
+            "uploadedAt": "2026-10-28 17:01:07",
+            "status": "Menunggu Verifikasi",
+            "note": null,
+            "uploader": "fauzia"
+        }
+    ]
 }

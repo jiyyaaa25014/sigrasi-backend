@@ -37,16 +37,20 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/master/standar-iso', [MasterDataController::class, 'standarIso']);
 
     Route::get('/temuan', [TemuanAuditController::class, 'index']);
+    Route::get('/temuan/{id}/file', [TemuanAuditController::class, 'file']);
     Route::post('/temuan', [TemuanAuditController::class, 'store']);
     Route::put('/temuan/{id}', [TemuanAuditController::class, 'update']);
 
     Route::get('/verifikasi', [VerifikasiDokumenController::class, 'index']);
+    Route::get('/verifikasi/{id}/file', [VerifikasiDokumenController::class, 'file']);
     Route::post('/verifikasi/upload', [VerifikasiDokumenController::class, 'store']);
     Route::put('/verifikasi/{id}/status', [VerifikasiDokumenController::class, 'verify']);
 
     Route::get('/arsip', [ArsipDokumenController::class, 'index']);
+    Route::get('/arsip/{id}/file', [ArsipDokumenController::class, 'file']);
     Route::post('/arsip', [ArsipDokumenController::class, 'store']);
     Route::put('/arsip/{id}', [ArsipDokumenController::class, 'update']);
+    Route::delete('/arsip/{id}', [ArsipDokumenController::class, 'destroy']);
     Route::get('/sertifikat', [SertifikatIsoController::class, 'index']);
     Route::post('/sertifikat', [SertifikatIsoController::class, 'store']);
     Route::put('/sertifikat/{id}', [SertifikatIsoController::class, 'update']);

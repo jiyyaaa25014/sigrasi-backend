@@ -80,9 +80,10 @@ class AdminDataController extends Controller
     {
         $this->authorizeSpi($request);
 
-        return response()->json(['success' => true, 'data' => StandarIso::orderBy('kode_standar')->get()->map(fn (StandarIso $standard) => [
+        return response()->json(['success' => true, 'data' => StandarIso::with('klausulIso:id,standar_iso_id,nomor_klausul,nama_klausul')->orderBy('kode_standar')->get()->map(fn (StandarIso $standard) => [
             'id' => $standard->id, 'code' => $standard->kode_standar,
             'name' => $standard->nama_standar, 'active' => (bool) $standard->is_active,
+            'clauses' => $standard->klausulIso->map(fn ($clause) => ['id' => $clause->id, 'number' => $clause->nomor_klausul, 'name' => $clause->nama_klausul]),
         ])]);
     }
 

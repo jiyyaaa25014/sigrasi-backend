@@ -10,6 +10,7 @@ use App\Models\UnitKerja;
 use App\Models\User;
 use App\Models\VerifikasiDokumen;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
 class VerifikasiDokumenController extends Controller
@@ -28,12 +29,14 @@ class VerifikasiDokumenController extends Controller
                 'findingId' => $item->temuan_audit_id,
                 'department' => $item->temuanAudit?->unitKerja?->nama_unit,
                 'document' => $item->nama_dokumen,
+                'recommendation' => $item->rekomendasi_perbaikan,
                 'uploadedAt' => $item->tanggal_unggah,
                 'uploader' => $item->pengunggah?->nama ?: $item->pengunggah_label,
-                'status' => $item->status_verifikasi,
+                'status' => $this->displayStatus($item->status_verifikasi),
                 'note' => $item->catatan_spi,
+                'dueDateRevision' => $item->due_date_revisi ? substr((string) $item->due_date_revisi, 0, 10) : null,
                 'fileName' => $hasFile ? basename($item->file_path) : null,
-                'fileUrl' => $hasFile ? Storage::disk('public')->url($item->file_path) : null,
+                'fileUrl' => $hasFile ? url('/api/verifikasi/'.$item->id.'/file') : null,
             ];
         });
 
@@ -47,6 +50,7 @@ class VerifikasiDokumenController extends Controller
         $validated = $request->validate([
             'temuan_audit_id' => 'required|integer|exists:temuan_audit,id',
             'nama_dokumen' => 'required|string|max:255',
+            'rekomendasi_perbaikan' => 'required|string|max:5000',
             'file' => 'required|file|mimes:pdf,jpg,jpeg,png,doc,docx,xls,xlsx|max:20480',
         ]);
 
@@ -58,6 +62,7 @@ class VerifikasiDokumenController extends Controller
         $document = VerifikasiDokumen::create([
             'temuan_audit_id' => $validated['temuan_audit_id'],
             'nama_dokumen' => $validated['nama_dokumen'],
+            'rekomendasi_perbaikan' => $validated['rekomendasi_perbaikan'],
             'pengunggah_id' => $request->user()->id,
             'revisi_ke' => $revision,
             'file_path' => $path,
@@ -78,22 +83,68 @@ class VerifikasiDokumenController extends Controller
         abort_unless(in_array(strtolower($request->user()->role), ['spi', 'admin'], true), 403, 'Hanya Tim SPI yang dapat memverifikasi dokumen.');
 
         $validated = $request->validate([
-            'status_verifikasi' => 'required|in:Diterima,Ditolak',
-            'catatan_spi' => 'nullable|string',
+            'status_verifikasi' => 'required|in:Approved,Diterima,Revisi / Ditolak,Ditolak',
+            'catatan_spi' => 'required_if:status_verifikasi,Revisi / Ditolak,Ditolak|nullable|string|max:5000',
+            'due_date_revisi' => 'required_if:status_verifikasi,Revisi / Ditolak,Ditolak|nullable|date_format:Y-m-d|after_or_equal:today',
         ]);
+        if (in_array($validated['status_verifikasi'], ['Revisi / Ditolak', 'Ditolak'], true) && blank($validated['catatan_spi'] ?? null)) {
+            return response()->json(['message' => 'Harap isi catatan alasan penolakan agar Tim ISO mengetahui bagian yang harus diperbaiki', 'errors' => ['catatan_spi' => ['Catatan SPI wajib diisi saat dokumen ditolak.']]], 422);
+        }
         $document = VerifikasiDokumen::findOrFail($id);
+        $approved = in_array($validated['status_verifikasi'], ['Approved', 'Diterima'], true);
+        $storedStatus = $approved ? 'Approved' : 'Revisi / Ditolak';
         $document->update([
-            ...$validated,
+            'status_verifikasi' => $storedStatus,
+            'catatan_spi' => $validated['catatan_spi'] ?? null,
+            'due_date_revisi' => $approved ? null : $validated['due_date_revisi'],
             'verifikator_id' => $request->user()->id,
         ]);
-        ActivityLog::create(['user_id' => $request->user()->id, 'action' => 'verify', 'object' => 'followup', 'detail' => 'Memverifikasi dokumen '.$document->nama_dokumen.': '.$validated['status_verifikasi']]);
-        if ($document->pengunggah_id) {
-            SigrasiNotification::create([
-                'user_id' => $document->pengunggah_id, 'title' => 'Status dokumen diperbarui',
-                'detail' => 'Dokumen '.$document->nama_dokumen.' berstatus '.$validated['status_verifikasi'].'.',
-            ]);
+        $finding = $document->temuanAudit;
+        if (! $approved && $finding) {
+            $finding->update(['due_date' => $validated['due_date_revisi']]);
         }
+        $note = trim($validated['catatan_spi'] ?? '');
+        $decision = $approved ? 'Approved' : 'Revisi / Ditolak';
+        $revisionDate = ! $approved ? Carbon::parse($validated['due_date_revisi'])->format('d-m-Y') : null;
+        $revisionDeadline = $revisionDate ? '. Batas revisi: '.$revisionDate : '';
+        ActivityLog::create(['user_id' => $request->user()->id, 'action' => $approved ? 'approve' : 'reject', 'object' => 'followup', 'detail' => 'Dokumen '.$document->nama_dokumen.' '.$decision.($note !== '' ? '. Catatan SPI: '.$note : '').$revisionDeadline]);
+        $recipients = User::where('unit_kerja_id', $finding?->unit_kerja_id)
+            ->whereNotIn('role', ['SPI', 'Admin'])
+            ->pluck('id');
+        if ($document->pengunggah_id) {
+            $recipients->push($document->pengunggah_id);
+        }
+        $recipients->unique()->each(fn ($userId) => SigrasiNotification::create([
+            'user_id' => $userId,
+            'title' => $approved ? 'Dokumen tindak lanjut disetujui' : 'Dokumen tindak lanjut perlu revisi',
+            'detail' => 'Dokumen '.$document->nama_dokumen.' berstatus '.$decision.($note !== '' ? '. Catatan SPI: '.$note : '').$revisionDeadline.'.',
+        ]));
 
         return response()->json(['success' => true, 'data' => $document->fresh()]);
+    }
+
+    public function file(Request $request, int $id)
+    {
+        $document = VerifikasiDokumen::with('temuanAudit')->findOrFail($id);
+        $user = $request->user();
+        if (! in_array(strtolower($user->role), ['spi', 'admin'], true)) {
+            abort_unless($user->unit_kerja_id && $document->temuanAudit?->unit_kerja_id === $user->unit_kerja_id, 403, 'Dokumen bukan milik unit kerja Anda.');
+        }
+        abort_unless(Storage::disk('public')->exists($document->file_path), 404, 'File tindak lanjut tidak ditemukan.');
+        $path = Storage::disk('public')->path($document->file_path);
+        $name = basename($document->file_path);
+
+        return $request->boolean('download')
+            ? response()->download($path, $name)
+            : response()->file($path, ['Content-Disposition' => 'inline; filename="'.$name.'"']);
+    }
+
+    private function displayStatus(?string $status): string
+    {
+        return match ($status) {
+            'Diterima', 'Approved', 'Verified' => 'Approved',
+            'Ditolak', 'Revisi', 'Revisi / Ditolak' => 'Revisi / Ditolak',
+            default => 'Menunggu Verifikasi',
+        };
     }
 }
