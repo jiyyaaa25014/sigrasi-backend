@@ -49,6 +49,7 @@ class VerifikasiDokumenController extends Controller
 
         $validated = $request->validate([
             'temuan_audit_id' => 'required|integer|exists:temuan_audit,id',
+            'verifikasi_id' => 'nullable|integer|exists:verifikasi_dokumen,id',
             'nama_dokumen' => 'required|string|max:255',
             'rekomendasi_perbaikan' => 'required|string|max:5000',
             'file' => 'required|file|mimes:pdf,jpg,jpeg,png,doc,docx,xls,xlsx|max:20480',
@@ -56,26 +57,55 @@ class VerifikasiDokumenController extends Controller
 
         $finding = TemuanAudit::findOrFail($validated['temuan_audit_id']);
         abort_unless($request->user()->unit_kerja_id && $finding->unit_kerja_id === $request->user()->unit_kerja_id, 403, 'Dokumen hanya dapat diunggah untuk temuan di unit kerja Anda.');
+        $existingDocument = null;
+        if (! empty($validated['verifikasi_id'])) {
+            $existingDocument = VerifikasiDokumen::findOrFail($validated['verifikasi_id']);
+            abort_unless((int) $existingDocument->temuan_audit_id === (int) $finding->id, 422, 'Dokumen revisi tidak cocok dengan temuan yang dipilih.');
+            abort_unless(in_array($existingDocument->status_verifikasi, ['Revisi / Ditolak', 'Ditolak', 'Revisi'], true), 422, 'Hanya dokumen yang ditolak yang dapat dikirim sebagai revisi.');
+        }
         $unitCode = UnitKerja::whereKey($finding->unit_kerja_id)->value('kode_unit');
         $path = $request->file('file')->store('verifikasi/'.$unitCode, 'public');
-        $revision = VerifikasiDokumen::where('temuan_audit_id', $validated['temuan_audit_id'])->max('revisi_ke') + 1;
-        $document = VerifikasiDokumen::create([
-            'temuan_audit_id' => $validated['temuan_audit_id'],
-            'nama_dokumen' => $validated['nama_dokumen'],
-            'rekomendasi_perbaikan' => $validated['rekomendasi_perbaikan'],
-            'pengunggah_id' => $request->user()->id,
-            'revisi_ke' => $revision,
-            'file_path' => $path,
-            'tanggal_unggah' => now(),
-            'status_verifikasi' => 'Menunggu Verifikasi',
-        ]);
-        ActivityLog::create(['user_id' => $request->user()->id, 'action' => 'upload', 'object' => 'followup', 'detail' => 'Mengunggah dokumen '.$document->nama_dokumen]);
+        if ($existingDocument) {
+            $previousPath = $existingDocument->file_path;
+            $revision = VerifikasiDokumen::where('temuan_audit_id', $validated['temuan_audit_id'])->max('revisi_ke') + 1;
+            $existingDocument->update([
+                'nama_dokumen' => $validated['nama_dokumen'],
+                'rekomendasi_perbaikan' => $validated['rekomendasi_perbaikan'],
+                'pengunggah_id' => $request->user()->id,
+                'revisi_ke' => $revision,
+                'file_path' => $path,
+                'tanggal_unggah' => now(),
+                'status_verifikasi' => 'Menunggu Verifikasi',
+                'catatan_spi' => null,
+                'due_date_revisi' => null,
+                'verifikator_id' => null,
+            ]);
+            if ($previousPath && $previousPath !== $path) {
+                Storage::disk('public')->delete($previousPath);
+            }
+            $document = $existingDocument->fresh();
+            $activity = 'Mengirim revisi dokumen '.$document->nama_dokumen;
+        } else {
+            $revision = VerifikasiDokumen::where('temuan_audit_id', $validated['temuan_audit_id'])->max('revisi_ke') + 1;
+            $document = VerifikasiDokumen::create([
+                'temuan_audit_id' => $validated['temuan_audit_id'],
+                'nama_dokumen' => $validated['nama_dokumen'],
+                'rekomendasi_perbaikan' => $validated['rekomendasi_perbaikan'],
+                'pengunggah_id' => $request->user()->id,
+                'revisi_ke' => $revision,
+                'file_path' => $path,
+                'tanggal_unggah' => now(),
+                'status_verifikasi' => 'Menunggu Verifikasi',
+            ]);
+            $activity = 'Mengunggah dokumen '.$document->nama_dokumen;
+        }
+        ActivityLog::create(['user_id' => $request->user()->id, 'action' => 'upload', 'object' => 'followup', 'detail' => $activity]);
         User::whereIn('role', ['SPI', 'Admin'])->get()->each(fn ($user) => SigrasiNotification::create([
             'user_id' => $user->id, 'title' => 'Dokumen menunggu verifikasi',
             'detail' => 'Dokumen '.$document->nama_dokumen.' untuk temuan '.$finding->kode_temuan.' menunggu verifikasi.',
         ]));
 
-        return response()->json(['success' => true, 'data' => $document], 201);
+        return response()->json(['success' => true, 'data' => $document], $existingDocument ? 200 : 201);
     }
 
     public function verify(Request $request, int $id)
