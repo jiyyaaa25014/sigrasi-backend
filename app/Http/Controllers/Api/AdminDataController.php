@@ -174,9 +174,10 @@ class AdminDataController extends Controller
 
     public function notifications(Request $request)
     {
-        return response()->json(['success' => true, 'data' => SigrasiNotification::where('user_id', $request->user()->id)->latest()->limit(100)->get()->map(fn (SigrasiNotification $notification) => [
+        return response()->json(['success' => true, 'data' => SigrasiNotification::where('user_id', $request->user()->id)->latest()->get()->map(fn (SigrasiNotification $notification) => [
             'id' => $notification->id, 'userId' => $notification->user_id,
             'title' => $notification->title, 'detail' => $notification->detail,
+            'subjectType' => $notification->subject_type, 'subjectId' => $notification->subject_id,
             'date' => $notification->created_at?->toISOString(), 'read' => $notification->read_at !== null,
         ])]);
     }
@@ -186,6 +187,14 @@ class AdminDataController extends Controller
         $validated = $request->validate(['read' => 'required|boolean']);
         $notification = SigrasiNotification::where('user_id', $request->user()->id)->findOrFail($id);
         $notification->update(['read_at' => $validated['read'] ? now() : null]);
+
+        return response()->json(['success' => true]);
+    }
+
+    public function deleteNotification(Request $request, int $id)
+    {
+        $notification = SigrasiNotification::where('user_id', $request->user()->id)->findOrFail($id);
+        $notification->delete();
 
         return response()->json(['success' => true]);
     }

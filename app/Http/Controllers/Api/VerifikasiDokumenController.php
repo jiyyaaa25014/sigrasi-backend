@@ -102,6 +102,8 @@ class VerifikasiDokumenController extends Controller
         ActivityLog::create(['user_id' => $request->user()->id, 'action' => 'upload', 'object' => 'followup', 'detail' => $activity]);
         User::whereIn('role', ['SPI', 'Admin'])->get()->each(fn ($user) => SigrasiNotification::create([
             'user_id' => $user->id, 'title' => 'Dokumen menunggu verifikasi',
+            'subject_type' => 'document', 'subject_id' => $document->id,
+            'read_at' => $finding->status === 'Closed' ? now() : null,
             'detail' => 'Dokumen '.$document->nama_dokumen.' untuk temuan '.$finding->kode_temuan.' menunggu verifikasi.',
         ]));
 
@@ -129,6 +131,8 @@ class VerifikasiDokumenController extends Controller
             'due_date_revisi' => $approved ? null : $validated['due_date_revisi'],
             'verifikator_id' => $request->user()->id,
         ]);
+        SigrasiNotification::where('subject_type', 'document')->where('subject_id', $document->id)
+            ->where('title', 'Dokumen menunggu verifikasi')->whereNull('read_at')->update(['read_at' => now()]);
         $finding = $document->temuanAudit;
         if (! $approved && $finding) {
             $finding->update(['due_date' => $validated['due_date_revisi']]);
@@ -146,6 +150,7 @@ class VerifikasiDokumenController extends Controller
         }
         $recipients->unique()->each(fn ($userId) => SigrasiNotification::create([
             'user_id' => $userId,
+            'subject_type' => 'document', 'subject_id' => $document->id,
             'title' => $approved ? 'Dokumen tindak lanjut disetujui' : 'Dokumen tindak lanjut perlu revisi',
             'detail' => 'Dokumen '.$document->nama_dokumen.' berstatus '.$decision.($note !== '' ? '. Catatan SPI: '.$note : '').$revisionDeadline.'.',
         ]));

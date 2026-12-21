@@ -30,6 +30,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/activities', [AdminDataController::class, 'storeActivity']);
     Route::get('/notifications', [AdminDataController::class, 'notifications']);
     Route::put('/notifications/{id}', [AdminDataController::class, 'updateNotification']);
+    Route::delete('/notifications/{id}', [AdminDataController::class, 'deleteNotification']);
     Route::post('/notifications/read-all', [AdminDataController::class, 'readAllNotifications']);
 
     Route::get('/dashboard', [DashboardController::class, 'index']);
@@ -52,6 +53,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/arsip/{id}', [ArsipDokumenController::class, 'update']);
     Route::delete('/arsip/{id}', [ArsipDokumenController::class, 'destroy']);
     Route::get('/sertifikat', [SertifikatIsoController::class, 'index']);
+    Route::get('/sertifikat/{id}/file', [SertifikatIsoController::class, 'file']);
     Route::post('/sertifikat', [SertifikatIsoController::class, 'store']);
     Route::put('/sertifikat/{id}', [SertifikatIsoController::class, 'update']);
+    Route::delete('/sertifikat/{id}', [SertifikatIsoController::class, 'destroy']);
 });

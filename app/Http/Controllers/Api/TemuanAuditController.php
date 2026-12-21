@@ -8,6 +8,7 @@ use App\Models\KlausulIso;
 use App\Models\SigrasiNotification;
 use App\Models\TemuanAudit;
 use App\Models\User;
+use App\Models\VerifikasiDokumen;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -123,6 +124,7 @@ class TemuanAuditController extends Controller
         ActivityLog::create(['user_id' => $request->user()->id, 'action' => 'create', 'object' => 'finding', 'detail' => 'Membuat temuan '.$temuan->kode_temuan]);
         User::where('unit_kerja_id', $temuan->unit_kerja_id)->where('role', 'Auditee')->get()->each(fn ($user) => SigrasiNotification::create([
             'user_id' => $user->id, 'title' => 'Temuan audit baru',
+            'subject_type' => 'finding', 'subject_id' => $temuan->id,
             'detail' => 'Temuan '.$temuan->kode_temuan.' ditugaskan ke unit Anda.',
         ]));
 
@@ -174,6 +176,14 @@ class TemuanAuditController extends Controller
         }
         unset($validated['dokumentasi']);
         $finding->update($validated);
+        if (($validated['status'] ?? null) === 'Closed') {
+            $documentIds = VerifikasiDokumen::where('temuan_audit_id', $finding->id)->pluck('id');
+            SigrasiNotification::where('title', 'Dokumen menunggu verifikasi')->whereNull('read_at')
+                ->where(function ($query) use ($finding, $documentIds) {
+                    $query->where(fn ($q) => $q->where('subject_type', 'finding')->where('subject_id', $finding->id))
+                        ->orWhere(fn ($q) => $q->where('subject_type', 'document')->whereIn('subject_id', $documentIds));
+                })->update(['read_at' => now()]);
+        }
         if ($oldDocumentationPath && $oldDocumentationPath !== $finding->dokumentasi_path) {
             Storage::disk('public')->delete($oldDocumentationPath);
         }

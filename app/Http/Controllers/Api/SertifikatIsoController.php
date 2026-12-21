@@ -30,7 +30,8 @@ class SertifikatIsoController extends Controller
                 'issueDate' => $certificate->tanggal_terbit,
                 'expiryDate' => $certificate->tanggal_kedaluwarsa,
                 'fileName' => $hasFile ? basename($certificate->file_path) : null,
-                'fileUrl' => $hasFile ? Storage::disk('public')->url($certificate->file_path) : null,
+                'fileUrl' => $hasFile ? url('/api/sertifikat/'.$certificate->id.'/file') : null,
+                'updatedAt' => $certificate->updated_at?->toISOString(),
             ];
         });
 
@@ -61,6 +62,33 @@ class SertifikatIsoController extends Controller
         ]);
 
         return response()->json(['success' => true, 'data' => $certificate], 201);
+    }
+
+    public function file(Request $request, int $id)
+    {
+        $this->authorizeViewer($request);
+        $certificate = SertifikatIso::findOrFail($id);
+        $disk = Storage::disk('public');
+        abort_unless($certificate->file_path && $disk->exists($certificate->file_path), 404, 'Berkas sertifikat tidak tersedia.');
+
+        return response()->file($disk->path($certificate->file_path), [
+            'Content-Type' => $disk->mimeType($certificate->file_path) ?: 'application/octet-stream',
+            'Content-Disposition' => 'inline',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    public function destroy(Request $request, int $id)
+    {
+        $this->authorizeSpi($request);
+        $certificate = SertifikatIso::findOrFail($id);
+        $path = $certificate->file_path;
+        $certificate->delete();
+        if ($path && ! SertifikatIso::where('file_path', $path)->exists()) {
+            Storage::disk('public')->delete($path);
+        }
+
+        return response()->json(['success' => true]);
     }
 
     public function update(Request $request, int $id)
